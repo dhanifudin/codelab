@@ -21,6 +21,12 @@ Problems met while building this setup, with the cause and the fix. For the norm
 | `php-fpm config invalid; pool removed` | invalid pool file | The running fpm is untouched. Fix `php-fpm-pool.conf`. |
 | Other sites hiccup after provisioning | installing a PHP extension makes dpkg reload a shared php-fpm | This is a graceful reload; pools are added with `reload`, never `restart`. |
 
+## Backups
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `Failed to copy: NotImplemented ... status code: 501` although a later attempt succeeds | rclone 1.60 looks the new object up by version id, which R2 does not implement | `RCLONE_CONFIG_R2_NO_HEAD=true` in `backup.sh`, followed by `rclone check`. |
+
 ## Deploys
 
 | Symptom | Cause | Fix |
