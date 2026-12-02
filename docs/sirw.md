@@ -61,6 +61,22 @@ Add `sites/sirw/app-dispatch.yml` to the app repository (runbook 3.6) only after
 
 Nothing in the application needs cron or a queue worker.
 
+## Default accounts
+
+The accounts `admin` (super-admin) and `rw` (Ketua RW) sign in by username and need no email address. They start with a shared password, so create them, sign in, and change both passwords at once (menu at the top right, "Ganti Password"). Until the access-control phase is finished, `rw` can open every admin page except users, roles and officials.
+
+1. Set the password as a secret, typed hidden in your own terminal: `gh secret set SIRW_DEFAULT_PASSWORD -R dhanifudin/codelab`.
+2. Deploy, then create the accounts as the deploy user (the bootstrap workflow only runs the production seeder):
+
+   ```bash
+   scp -i ~/.config/codelab/deploy_key scripts/remote/bootstrap.sh deploy@<server>:/tmp/bootstrap-site.sh
+   ssh -i ~/.config/codelab/deploy_key deploy@<server> 'bash /tmp/bootstrap-site.sh sirw DefaultAccountsSeeder </dev/null; rm -f /tmp/bootstrap-site.sh'
+   ```
+3. Sign in as both and change the passwords.
+4. Delete the secret (`gh secret delete SIRW_DEFAULT_PASSWORD -R dhanifudin/codelab`) and deploy again, so the server `.env` no longer holds the password.
+
+The seeder never changes the password of an account that exists.
+
 ## Backups
 
 Nightly at about 02:30 (Asia/Jakarta), `sirw-backup.timer`: `db-<time>.sql.gz.age` and `storage-<time>.tar.gz.age` under `sirw/` in the backup bucket, kept 30 days. Files in the R2 upload buckets are **not** included, so with `SIRW_FILES_DISK=r2` uploads have no backup from this job.
