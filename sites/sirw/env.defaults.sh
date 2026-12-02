@@ -11,6 +11,9 @@ if [ -n "$SIRW_MAIL_HOST" ]; then
 else
     export SIRW_MAIL_MAILER=log
 fi
+# The password of the accounts "admin" and "rw"; set only while they are being created.
+export SIRW_DEFAULT_PASSWORD=${SIRW_DEFAULT_PASSWORD:-}
+
 export SIRW_MAIL_PORT=${SIRW_MAIL_PORT:-587}
 export SIRW_MAIL_ENCRYPTION=${SIRW_MAIL_ENCRYPTION:-tls}
 export SIRW_MAIL_FROM=${SIRW_MAIL_FROM:-no-reply@rw05tanjungrejo.or.id}
